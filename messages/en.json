@@ -46,8 +46,6 @@
     "subject": "Contact from your portfolio",
     "contactEmail": "Contact email: ",
     "contactPhone": "Contact WhatsApp: ",
-    "prepared": "Your message is ready to send from your email app.",
-    "direct": "04 / Get in touch",
     "create": "LET’S BUILD",
     "together": "TOGETHER",
     "contactIntro": "Tell me about your idea and how I can reach you.",
@@ -65,6 +63,7 @@
     "yourMessage": "Your message",
     "send": "Send message",
     "cat": "Play with the cat and its star",
+    "portraitCat": "Portrait cat: click to play with it",
     "about": "ABOUT ME",
     "aboutIntro": "Get to know my education, what I am learning, and my contributions to research.",
     "linkedin": "My LinkedIn profile",
@@ -84,14 +83,26 @@
     "newTab": "opens in a new tab",
     "enlargeCertificate": "Enlarge certificate: {title}",
     "certificate": "Certificate: {title}",
-    "certificateAlt": "Certificate for {title}"
+    "certificateAlt": "Certificate for {title}",
+    "stackTitle": "Technologies I've used",
+    "sentStatus": "Message sent.",
+    "successTitle": "Message sent!",
+    "successEmail": "Thanks for reaching out. I'll reply to your email as soon as I can.",
+    "successPhone": "Thanks for reaching out. I'll reply on WhatsApp as soon as I can."
   },
   "Controls": {
     "light": "Switch to light mode",
     "dark": "Switch to dark mode",
     "theme": "Change theme",
     "english": "Switch language to English",
-    "spanish": "Switch language to Spanish"
+    "spanish": "Switch language to Spanish",
+    "navPosition": "Move navigation bar",
+    "navTop": "Top (default position)",
+    "navLeft": "Left",
+    "navRight": "Right",
+    "navBottom": "Bottom",
+    "navHint": "Drag the bar to an edge, or pick one",
+    "navCurrent": "Current"
   },
   "Metadata": {
     "homeTitle": "Luiggi Rosas - Portfolio",

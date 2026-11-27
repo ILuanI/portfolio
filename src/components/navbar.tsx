@@ -7,6 +7,8 @@ import { useEffect, useState } from "react";
 import { Link } from "@/i18n/navigation";
 import ThemeToggle from "./theme-toggle";
 import LocaleToggle from "./locale-toggle";
+import NavDragHandle, { useNavPosition } from "./nav-position";
+import { FiBriefcase, FiFolder, FiHome, FiMail, FiUser } from "react-icons/fi";
 
 const sectionIds = [
   "presentacion",
@@ -15,6 +17,8 @@ const sectionIds = [
   "sobre-mi",
   "contacto",
 ];
+// Shown instead of the labels when the bar is docked to a side.
+const sectionIcons = [FiHome, FiBriefcase, FiFolder, FiUser, FiMail];
 
 const controlClasses =
   "group inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-full transition-colors duration-[180ms] ease-out hover:bg-accent/10 hover:text-accent focus-visible:bg-accent/10 focus-visible:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent motion-reduce:transition-none";
@@ -43,6 +47,7 @@ export default function Navbar({ page = "home" }: { page?: "home" | "about" }) {
     t("aboutNav"),
     t("contactNav"),
   ];
+  const position = useNavPosition();
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("presentacion");
   const currentSection = page === "about" ? "sobre-mi" : activeSection;
@@ -70,6 +75,7 @@ export default function Navbar({ page = "home" }: { page?: "home" | "about" }) {
   return (
     <header
       className={`site-header ${styles.root}`}
+      data-position={position}
       onKeyDown={(event) => {
         if (event.key === "Escape" && menuOpen) {
           setMenuOpen(false);
@@ -96,37 +102,45 @@ export default function Navbar({ page = "home" }: { page?: "home" | "about" }) {
         </button>
 
         <ul className="hidden items-center gap-1 lg:flex">
-          {sections.map((section, index) => (
-            <li key={section}>
-              <Link
-                href={sectionHref(sectionIds[index])}
-                aria-current={
-                  currentSection === sectionIds[index]
-                    ? page === "about"
-                      ? "page"
-                      : "location"
-                    : undefined
-                }
-                className={`${controlClasses} relative whitespace-nowrap px-3 text-sm font-medium lg:px-4 ${currentSection === sectionIds[index] ? "bg-accent/10 text-accent" : "text-foreground"}`}
-              >
-                <span className="relative">
-                  {section}
-                  <span
-                    aria-hidden="true"
-                    className="absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 rounded-full bg-accent transition-transform duration-[180ms] ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
-                  />
-                </span>
-              </Link>
-            </li>
-          ))}
+          {sections.map((section, index) => {
+            const Icon = sectionIcons[index];
+            return (
+              <li key={section}>
+                <Link
+                  href={sectionHref(sectionIds[index])}
+                  aria-current={
+                    currentSection === sectionIds[index]
+                      ? page === "about"
+                        ? "page"
+                        : "location"
+                      : undefined
+                  }
+                  className={`${controlClasses} relative whitespace-nowrap px-3 text-sm font-medium lg:px-4 ${currentSection === sectionIds[index] ? "bg-accent/10 text-accent" : "text-foreground"}`}
+                >
+                  <Icon size={20} aria-hidden="true" className="nav-icon" />
+                  <span aria-hidden="true" className="nav-tip">
+                    {section}
+                  </span>
+                  <span className="nav-label relative">
+                    {section}
+                    <span
+                      aria-hidden="true"
+                      className="absolute -bottom-1 left-0 h-0.5 w-full origin-left scale-x-0 rounded-full bg-accent transition-transform duration-[180ms] ease-out group-hover:scale-x-100 group-focus-visible:scale-x-100 motion-reduce:transition-none"
+                    />
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
 
         <span
           aria-hidden="true"
-          className="h-5 w-px shrink-0 bg-foreground/10"
+          className="nav-divider h-5 w-px shrink-0 bg-foreground/10"
         />
 
-        <div className="flex items-center gap-1">
+        <div className="nav-controls flex items-center gap-1">
+          <NavDragHandle position={position} className={controlClasses} />
           <ThemeToggle className={controlClasses} />
           <LocaleToggle
             className={controlClasses}
@@ -135,10 +149,16 @@ export default function Navbar({ page = "home" }: { page?: "home" | "about" }) {
         </div>
         <Link
           href={sectionHref("contacto")}
-          className="nav-contact primary-action"
+          className="nav-contact primary-action fx-lift"
         >
-          {t("contact")}
-          <span aria-hidden="true">↗</span>
+          <FiMail size={18} aria-hidden="true" className="nav-icon" />
+          <span aria-hidden="true" className="nav-tip">
+            {t("contact")}
+          </span>
+          <span className="nav-label">{t("contact")}</span>
+          <span aria-hidden="true" className="nav-arrow">
+            ↗
+          </span>
         </Link>
       </nav>
       <div

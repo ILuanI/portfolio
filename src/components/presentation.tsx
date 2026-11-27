@@ -4,6 +4,9 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import { contact } from "@/data/contact";
 import CelestialArt from "@/components/celestial-art";
+import BlurText from "@/components/ui/blur-text";
+import PortraitCat from "@/components/portrait-cat";
+import { ShimmerLayers } from "@/components/ui/shimmer-button";
 
 const buttonClasses =
   "group inline-flex min-h-12 items-center justify-center gap-3 rounded-full border px-6 text-sm font-medium transition-colors duration-[180ms] ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent motion-reduce:transition-none";
@@ -29,7 +32,9 @@ export default function Presentation() {
       className={`hero-section ${styles.root}`}
     >
       <div className="hero-copy">
-        <p className="hero-name">Luiggi Rosas</p>
+        <p className="hero-name">
+          <BlurText text="Luiggi Rosas" delay={0.1} />
+        </p>
         <h1 id="presentation-title" className="hero-title">
           {t("engineer")}
           <br />
@@ -41,12 +46,13 @@ export default function Presentation() {
         <div className="mt-8 flex flex-wrap justify-center gap-3 md:justify-start">
           <a
             href="#contacto"
-            className={`${buttonClasses} primary-action cursor-pointer border-accent bg-accent text-on-accent hover:border-accent/80 hover:bg-accent/80 focus-visible:border-accent/80 focus-visible:bg-accent/80`}
+            className={`${buttonClasses} primary-action fx-shimmer relative cursor-pointer overflow-hidden border-accent bg-accent text-on-accent`}
           >
-            {t("contact")}
+            <ShimmerLayers />
+            <span className="relative z-10">{t("contact")}</span>
             <svg
               {...iconProps}
-              className="transition-transform duration-[180ms] ease-out group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5 motion-reduce:translate-x-0 motion-reduce:transition-none"
+              className="relative z-10 transition-transform duration-[180ms] ease-out group-hover:translate-x-0.5 group-focus-visible:translate-x-0.5 motion-reduce:translate-x-0 motion-reduce:transition-none"
             >
               <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" />
             </svg>
@@ -55,7 +61,7 @@ export default function Presentation() {
             <a
               href={contact.cvUrl}
               download
-              className={`${buttonClasses} cursor-pointer border-foreground/15 bg-surface text-foreground hover:border-accent/50 hover:bg-accent/10 hover:text-accent focus-visible:border-accent/50 focus-visible:bg-accent/10 focus-visible:text-accent`}
+              className={`${buttonClasses} fx-lift cursor-pointer border-foreground/15 bg-surface text-foreground hover:border-accent/50 hover:bg-accent/10 hover:text-accent focus-visible:border-accent/50 focus-visible:bg-accent/10 focus-visible:text-accent`}
             >
               {t("cv")}
               <svg
@@ -68,7 +74,7 @@ export default function Presentation() {
           ) : (
             <a
               href="#experiencia"
-              className={`${buttonClasses} border-foreground/15 bg-surface text-foreground hover:border-accent/50 hover:bg-accent/10 hover:text-accent`}
+              className={`${buttonClasses} fx-lift border-foreground/15 bg-surface text-foreground hover:border-accent/50 hover:bg-accent/10 hover:text-accent`}
             >
               {t("explore")}
               <svg
@@ -84,8 +90,6 @@ export default function Presentation() {
 
       <div className="portrait-composition">
         <CelestialArt variant="observatory" />
-        <div className="portrait-orbit orbit-one" aria-hidden="true" />
-        <div className="portrait-orbit orbit-two" aria-hidden="true" />
         <span className="portrait-star" aria-hidden="true">
           ✦
         </span>
@@ -103,6 +107,7 @@ export default function Presentation() {
             className="portrait-image"
           />
         </div>
+        <PortraitCat />
       </div>
     </section>
   );

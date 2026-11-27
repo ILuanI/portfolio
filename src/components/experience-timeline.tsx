@@ -6,6 +6,8 @@ import { useTranslations } from "next-intl";
 import { useState } from "react";
 import Image from "next/image";
 import TechnologyIcon from "@/components/technology-icon";
+import TracingBeam from "@/components/ui/tracing-beam";
+import SpotlightCard from "@/components/ui/spotlight-card";
 import type { LocalizedExperience as Experience } from "@/i18n/content";
 
 const svgProps = {
@@ -149,60 +151,64 @@ export default function ExperienceTimeline({
           </button>
         )}
       </div>
-      <ol id="experience-content" className="experience-list">
-        {experiences.map((experience) => {
-          const active = showComplete || experience.id === selectedId;
-          return (
-            <li
-              key={experience.id}
-              className={`experience-item ${active ? "is-active" : ""}`}
-            >
-              <span className="timeline-node" aria-hidden="true" />
-              <article className="experience-card">
-                <h3>
-                  <button
-                    type="button"
-                    id={`experience-trigger-${experience.id}`}
-                    aria-expanded={active}
-                    aria-controls={`experience-panel-${experience.id}`}
-                    onClick={() => {
-                      setShowComplete(false);
-                      setSelectedId(active ? null : experience.id);
-                    }}
-                    className="experience-summary group"
+      <TracingBeam>
+        <ol id="experience-content" className="experience-list">
+          {experiences.map((experience) => {
+            const active = showComplete || experience.id === selectedId;
+            return (
+              <li
+                key={experience.id}
+                className={`experience-item ${active ? "is-active" : ""}`}
+              >
+                <span className="timeline-node" aria-hidden="true" />
+                <SpotlightCard as="article" className="experience-card">
+                  <h3>
+                    <button
+                      type="button"
+                      id={`experience-trigger-${experience.id}`}
+                      aria-expanded={active}
+                      aria-controls={`experience-panel-${experience.id}`}
+                      onClick={() => {
+                        setShowComplete(false);
+                        setSelectedId(active ? null : experience.id);
+                      }}
+                      className="experience-summary group"
+                    >
+                      <CompanyMark experience={experience} />
+                      <span className="experience-summary-copy">
+                        <span className="experience-period">
+                          {experience.period}
+                          {experience.location && ` · ${experience.location}`}
+                        </span>
+                        <span className="experience-company">
+                          {experience.company}
+                        </span>
+                        <span className="experience-role">
+                          {experience.role}
+                        </span>
+                      </span>
+                      <span className="experience-expand">
+                        <span>{active ? t("close") : t("details")}</span>
+                        <svg {...svgProps} className="experience-chevron">
+                          <path d="m8 10 4 4 4-4" />
+                        </svg>
+                      </span>
+                    </button>
+                  </h3>
+                  <div
+                    id={`experience-panel-${experience.id}`}
+                    role="region"
+                    aria-labelledby={`experience-trigger-${experience.id}`}
+                    hidden={!active}
                   >
-                    <CompanyMark experience={experience} />
-                    <span className="experience-summary-copy">
-                      <span className="experience-period">
-                        {experience.period}
-                        {experience.location && ` · ${experience.location}`}
-                      </span>
-                      <span className="experience-company">
-                        {experience.company}
-                      </span>
-                      <span className="experience-role">{experience.role}</span>
-                    </span>
-                    <span className="experience-expand">
-                      <span>{active ? t("close") : t("details")}</span>
-                      <svg {...svgProps} className="experience-chevron">
-                        <path d="m8 10 4 4 4-4" />
-                      </svg>
-                    </span>
-                  </button>
-                </h3>
-                <div
-                  id={`experience-panel-${experience.id}`}
-                  role="region"
-                  aria-labelledby={`experience-trigger-${experience.id}`}
-                  hidden={!active}
-                >
-                  {active && <ExperienceDetails experience={experience} />}
-                </div>
-              </article>
-            </li>
-          );
-        })}
-      </ol>
+                    {active && <ExperienceDetails experience={experience} />}
+                  </div>
+                </SpotlightCard>
+              </li>
+            );
+          })}
+        </ol>
+      </TracingBeam>
       {!experiences.length && (
         <p className="section-description">{t("emptyJourney")}</p>
       )}

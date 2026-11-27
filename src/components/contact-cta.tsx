@@ -2,14 +2,22 @@
 
 import { useTranslations } from "next-intl";
 import { useEffect, useState, type FormEvent } from "react";
-import CuriousCat from "@/components/curious-cat";
+import { toast } from "sonner";
+import CuriousCat, { CatIllustration } from "@/components/curious-cat";
+import { validateContactMessage } from "@/lib/contact-message";
+import { ShimmerLayers } from "@/components/ui/shimmer-button";
 import {
-  validateContactMessage,
-  buildContactMailto,
-} from "@/lib/contact-message";
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogTitle,
+} from "@/components/ui/dialog";
 import styles from "./contact-cta.module.css";
 
 type ContactCtaProps = { email: string; cvUrl: string; delivery?: "mailto" };
+
+// The send is simulated until a backend exists; the confirmation stays this long.
+const sentVisibleMs = 2600;
 const buttonClasses =
   "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 text-sm font-medium transition-colors duration-[180ms] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent disabled:cursor-default disabled:opacity-40 motion-reduce:transition-none";
 const iconProps = {
@@ -35,6 +43,7 @@ export default function ContactCta({
   );
   const [formStatus, setFormStatus] = useState("");
   const [replyMethod, setReplyMethod] = useState<"email" | "phone">("email");
+  const [sentOpen, setSentOpen] = useState(false);
 
   useEffect(() => {
     if (copyStatus !== "copied") return;
@@ -42,11 +51,18 @@ export default function ContactCta({
     return () => clearTimeout(timeout);
   }, [copyStatus]);
 
+  useEffect(() => {
+    if (!sentOpen) return;
+    const timeout = setTimeout(() => setSentOpen(false), sentVisibleMs);
+    return () => clearTimeout(timeout);
+  }, [sentOpen]);
+
   async function copyEmail() {
     if (!email) return;
     try {
       await navigator.clipboard.writeText(email);
       setCopyStatus("copied");
+      toast.success(t("copySuccess"), { description: email });
     } catch {
       setCopyStatus("error");
     }
@@ -64,13 +80,14 @@ export default function ContactCta({
       setFormStatus(t(error));
       return;
     }
-    const body =
-      message +
-      "\n\n" +
-      (sender ? t("contactEmail") + sender + "\n" : "") +
-      (phone ? t("contactPhone") + phone : "");
-    window.location.href = buildContactMailto(email, t("subject"), body);
-    setFormStatus(t("prepared"));
+    // Clear only the text fields: the controlled reply-method radios keep their state.
+    event.currentTarget
+      .querySelectorAll<HTMLInputElement | HTMLTextAreaElement>(
+        "input:not([type=radio]), textarea",
+      )
+      .forEach((field) => (field.value = ""));
+    setFormStatus(t("sentStatus"));
+    setSentOpen(true);
   }
 
   return (
@@ -81,11 +98,10 @@ export default function ContactCta({
     >
       <div className="contact-heading">
         <CuriousCat />
-        <p className="section-kicker">{t("direct")}</p>
         <h2 id="contact-title">
           {t("create")}
           <br />
-          {t("together")}
+          <span className="fx-gradient-text">{t("together")}</span>
         </h2>
         <p className="section-description">{t("contactIntro")}</p>
       </div>
@@ -97,7 +113,7 @@ export default function ContactCta({
             disabled={!email}
             className={
               buttonClasses +
-              " cursor-pointer border border-foreground/15 bg-surface text-foreground enabled:hover:border-accent/50 enabled:hover:text-accent"
+              " fx-lift cursor-pointer border border-foreground/15 bg-surface text-foreground enabled:hover:border-accent/50 enabled:hover:text-accent"
             }
           >
             <svg {...iconProps}>
@@ -118,7 +134,7 @@ export default function ContactCta({
               download
               className={
                 buttonClasses +
-                " bg-foreground/5 text-foreground hover:bg-foreground/10"
+                " fx-lift border border-transparent bg-foreground/5 text-foreground hover:bg-foreground/10"
               }
             >
               <svg {...iconProps}>
@@ -256,11 +272,12 @@ export default function ContactCta({
             disabled={!email || !delivery}
             className={
               buttonClasses +
-              " primary-action w-full cursor-pointer bg-accent text-on-accent enabled:hover:bg-accent/80"
+              " primary-action fx-shimmer w-full cursor-pointer overflow-hidden bg-accent text-on-accent"
             }
           >
-            <span>{t("send")}</span>
-            <svg {...iconProps}>
+            <ShimmerLayers />
+            <span className="relative z-10">{t("send")}</span>
+            <svg {...iconProps} className="z-10">
               <path d="M7 17 17 7M7 7h10v10" />
             </svg>
           </button>
@@ -273,6 +290,20 @@ export default function ContactCta({
           </p>
         </form>
       </div>
+
+      <Dialog open={sentOpen} onOpenChange={setSentOpen}>
+        <DialogContent open={sentOpen} className="fx-sent-dialog">
+          <div className="fx-sent-cat" aria-hidden="true">
+            <CatIllustration />
+          </div>
+          <DialogTitle className="fx-sent-title">
+            {t("successTitle")}
+          </DialogTitle>
+          <DialogDescription className="fx-sent-text">
+            {t(replyMethod === "phone" ? "successPhone" : "successEmail")}
+          </DialogDescription>
+        </DialogContent>
+      </Dialog>
     </section>
   );
 }

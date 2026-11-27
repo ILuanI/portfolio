@@ -4,6 +4,8 @@ import { useTranslations } from "next-intl";
 import Image from "next/image";
 import CelestialArt from "@/components/celestial-art";
 import type { Project } from "@/data/projects";
+import TiltCard from "@/components/ui/tilt-card";
+import BorderBeam from "@/components/ui/border-beam";
 
 const backgroundClasses: Record<Project["preview"], string> = {
   dashboard: "bg-linear-to-br from-[#24382c] via-[#17241d] to-[#0e1813]",
@@ -145,53 +147,61 @@ export default function ProjectGallery({ projects }: { projects: Project[] }) {
         </div>
       </div>
       {featured && (
-        <article className="featured-project group">
-          <div
-            className={`dark featured-visual ${backgroundClasses[featured.preview]}`}
-          >
-            <ProjectVisual project={featured} />
-            <div className="project-visual-caption">
-              <span>01 / {featured.title}</span>
-              <span aria-hidden="true">✦</span>
+        <TiltCard className="rounded-[22px]" max={5}>
+          <article className="featured-project group relative">
+            <BorderBeam radius={22} />
+            <div
+              className={`dark featured-visual ${backgroundClasses[featured.preview]}`}
+            >
+              <ProjectVisual project={featured} />
+              <div className="project-visual-caption">
+                <span>01 / {featured.title}</span>
+                <span aria-hidden="true">✦</span>
+              </div>
             </div>
-          </div>
-          <div className="featured-project-copy">
-            <p className="section-kicker">{t("featured")}</p>
-            <h3>{featured.title}</h3>
-            <p>{featured.description}</p>
-            <ul className="project-technologies" aria-label={t("technologies")}>
-              {featured.technologies.map((technology) => (
-                <li key={technology}>{technology}</li>
-              ))}
-            </ul>
-            <ProjectAction project={featured} />
-          </div>
-        </article>
-      )}
-      <ul className="project-grid">
-        {others.map((project) => (
-          <li key={project.id}>
-            <article className="project-card group">
-              <div className="project-card-heading">
-                <span className="section-kicker">{project.category}</span>
-              </div>
-              <div
-                className={`dark project-card-preview ${backgroundClasses[project.preview]}`}
-              >
-                <ProjectVisual project={project} />
-              </div>
-              <h3>{project.title}</h3>
-              <p>{project.description}</p>
+            <div className="featured-project-copy">
+              <p className="section-kicker">{t("featured")}</p>
+              <h3>{featured.title}</h3>
+              <p>{featured.description}</p>
               <ul
                 className="project-technologies"
                 aria-label={t("technologies")}
               >
-                {project.technologies.map((technology) => (
+                {featured.technologies.map((technology) => (
                   <li key={technology}>{technology}</li>
                 ))}
               </ul>
-              <ProjectAction project={project} />
-            </article>
+              <ProjectAction project={featured} />
+            </div>
+          </article>
+        </TiltCard>
+      )}
+      <ul className="project-grid">
+        {others.map((project) => (
+          <li key={project.id}>
+            <TiltCard className="h-full rounded-2xl">
+              <article className="project-card group h-full">
+                <div className="project-card-heading">
+                  <span className="section-kicker">{project.category}</span>
+                </div>
+                <div
+                  className={`dark project-card-preview ${backgroundClasses[project.preview]}`}
+                >
+                  <ProjectVisual project={project} />
+                </div>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <ul
+                  className="project-technologies"
+                  aria-label={t("technologies")}
+                >
+                  {project.technologies.map((technology) => (
+                    <li key={technology}>{technology}</li>
+                  ))}
+                </ul>
+                <ProjectAction project={project} />
+              </article>
+            </TiltCard>
           </li>
         ))}
       </ul>

@@ -3,6 +3,7 @@ import Presentation from "@/components/presentation";
 import ExperienceTimeline from "@/components/experience-timeline";
 import { getExperiences, getProjects } from "@/i18n/content";
 import ProjectGallery from "@/components/project-gallery";
+import TechMarquee from "@/components/tech-marquee";
 
 import ContactCta from "@/components/contact-cta";
 import { contact } from "@/data/contact";
@@ -18,6 +19,11 @@ export default async function HomePage({ locale }: { locale: Locale }) {
     getExperiences(),
     getProjects(),
   ]);
+  const technologies = [
+    ...new Set(
+      experiences.flatMap((experience) => experience.technologies ?? []),
+    ),
+  ];
   return (
     <div className="portfolio-shell flex flex-1 flex-col">
       <ScrollReveals />
@@ -25,6 +31,7 @@ export default async function HomePage({ locale }: { locale: Locale }) {
       <main className="portfolio-main">
         <ConstellationTrail />
         <Presentation />
+        <TechMarquee technologies={technologies} />
         <ExperienceTimeline experiences={experiences} />
         <ProjectGallery projects={projects} />
         <ContactCta {...contact} />

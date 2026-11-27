@@ -1,0 +1,264 @@
+/*
+ * The portrait cat. A zero-size rig sits on the photo's edge at (--x, --y),
+ * in composition percent, tilted to the surface (--tilt); the cat stands on it.
+ */
+.portrait-composition {
+  container-type: inline-size;
+}
+
+.pc-rig {
+  --pc-w: 27cqw;
+  position: absolute;
+  top: calc(var(--y) * 1cqw);
+  left: calc(var(--x) * 1cqw);
+  z-index: 4;
+  width: 0;
+  height: 0;
+  rotate: calc(var(--tilt) * 1deg);
+}
+
+.pc {
+  position: absolute;
+  /* The SVG's ground line (y=80 of 84) lands on the circle. */
+  bottom: calc(var(--pc-w) * -0.04);
+  left: calc(var(--pc-w) / -2);
+  width: var(--pc-w);
+  aspect-ratio: 120 / 84;
+  padding: 0;
+  border-radius: 14px;
+  color: var(--accent);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.pc:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.pc-jump {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: 50% 100%;
+}
+.pc-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: scale 220ms ease-out;
+  filter: drop-shadow(0 0 8px color-mix(in srgb, var(--accent) 22%, transparent));
+}
+/* Filled shapes hide the lines behind them, like a cut-out sticker. */
+.pc-svg .pc-fill {
+  fill: var(--background);
+}
+
+/* Poses crossfade; only the active one is visible. */
+.pc-pose {
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+.pc[data-pose="walk"] .pc-walk,
+.pc[data-pose="sit"] .pc-sit,
+.pc[data-pose="sleep"] .pc-sleep,
+.pc[data-pose="stretch"] .pc-stretch {
+  opacity: 1;
+}
+
+/* Eyes follow the cursor (--ex/--ey) and blink now and then. */
+.pc-eyes {
+  translate: var(--ex, 0px) var(--ey, 0px);
+  transform-box: fill-box;
+  transform-origin: center;
+  transition: translate 140ms ease-out;
+  animation: pc-blink 5.5s infinite;
+}
+
+.pc-tail {
+  transform-box: fill-box;
+  animation: pc-tail 1.8s ease-in-out infinite alternate;
+}
+.pc-walk .pc-tail {
+  transform-origin: 100% 100%;
+}
+.pc-sit .pc-tail {
+  transform-origin: 100% 50%;
+}
+.pc-stretch .pc-tail {
+  transform-origin: 0% 100%;
+}
+
+/* Walking: diagonal leg pairs swing in opposition, the body bobs. */
+.pc-leg {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+.pc[data-pose="walk"] .pc-leg-a {
+  animation: pc-step 0.7s ease-in-out infinite alternate;
+}
+.pc[data-pose="walk"] .pc-leg-b {
+  animation: pc-step 0.7s ease-in-out infinite alternate-reverse;
+}
+.pc[data-pose="walk"] .pc-torso {
+  animation: pc-bob 0.35s ease-in-out infinite alternate;
+}
+
+/* Sleeping: slow breathing and drifting z's. */
+.pc-breath {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.pc[data-pose="sleep"] .pc-breath {
+  animation: pc-breathe 3.2s ease-in-out infinite;
+}
+.pc-z {
+  opacity: 0;
+  font-family: var(--font-geist-mono), monospace;
+  font-weight: 600;
+}
+.pc[data-pose="sleep"] .pc-z {
+  animation: pc-z 3.6s ease-in-out infinite;
+}
+.pc[data-pose="sleep"] .pc-z:nth-child(2) {
+  animation-delay: 0.6s;
+}
+.pc[data-pose="sleep"] .pc-z:nth-child(3) {
+  animation-delay: 1.2s;
+}
+
+/* Click: a hop and a star, like the cat in the contact section. */
+.pc-jump[data-hop] {
+  animation: pc-hop 560ms cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+.pc-spark {
+  position: absolute;
+  top: -12%;
+  left: 58%;
+  color: var(--accent);
+  font-size: calc(var(--pc-w) * 0.24);
+  line-height: 1;
+  text-shadow: 0 0 14px color-mix(in srgb, var(--accent) 60%, transparent);
+  pointer-events: none;
+  opacity: 0;
+  animation: pc-spark 950ms ease-out forwards;
+}
+
+@media (max-width: 767px) {
+  .pc-rig {
+    --pc-w: 30cqw;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pc-svg,
+  .pc-svg *,
+  .pc-jump,
+  .pc-pose {
+    animation: none !important;
+    transition: none !important;
+  }
+  .pc-eyes {
+    transition: none;
+  }
+  .pc[data-pose="sleep"] .pc-z {
+    opacity: 0.7;
+  }
+}
+
+@keyframes pc-step {
+  from {
+    rotate: 16deg;
+  }
+  to {
+    rotate: -16deg;
+  }
+}
+@keyframes pc-bob {
+  to {
+    translate: 0 -1px;
+  }
+}
+@keyframes pc-tail {
+  from {
+    rotate: -5deg;
+  }
+  to {
+    rotate: 6deg;
+  }
+}
+@keyframes pc-blink {
+  0%,
+  95%,
+  100% {
+    scale: 1 1;
+  }
+  97% {
+    scale: 1 0.1;
+  }
+}
+@keyframes pc-breathe {
+  0%,
+  100% {
+    scale: 1 1;
+  }
+  50% {
+    scale: 1.02 1.05;
+  }
+}
+@keyframes pc-z {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    translate: 5px -9px;
+  }
+}
+@keyframes pc-hop {
+  0% {
+    translate: 0 0;
+    scale: 1 1;
+  }
+  15% {
+    translate: 0 0;
+    scale: 1.08 0.9;
+  }
+  45% {
+    translate: 0 -24%;
+    scale: 0.96 1.06;
+  }
+  80% {
+    translate: 0 0;
+    scale: 1.05 0.94;
+  }
+  100% {
+    translate: 0 0;
+    scale: 1 1;
+  }
+}
+@keyframes pc-spark {
+  0% {
+    opacity: 0;
+    scale: 0.3;
+    translate: 0 0;
+  }
+  30% {
+    opacity: 1;
+    scale: 1.15;
+  }
+  100% {
+    opacity: 0;
+    scale: 0.9;
+    translate: 0 -120%;
+    rotate: 45deg;
+  }
+}

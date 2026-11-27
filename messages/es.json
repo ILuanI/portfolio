@@ -46,8 +46,6 @@
     "subject": "Contacto desde tu portafolio",
     "contactEmail": "Correo de contacto: ",
     "contactPhone": "WhatsApp de contacto: ",
-    "prepared": "El mensaje está preparado para enviarlo desde tu aplicación de correo.",
-    "direct": "04 / Contacto directo",
     "create": "¿CREAMOS ALGO",
     "together": "JUNTOS?",
     "contactIntro": "Cuéntame tu idea y déjame una forma de responderte.",
@@ -65,6 +63,7 @@
     "yourMessage": "Tu mensaje",
     "send": "Enviar mensaje",
     "cat": "Jugar con el gato y su estrella",
+    "portraitCat": "Gato de la foto: haz clic para jugar con él",
     "about": "MÁS SOBRE MÍ",
     "aboutIntro": "Si quieres conocer más: mi formación, lo que sigo aprendiendo y mi aporte a la investigación.",
     "linkedin": "Mi perfil en LinkedIn",
@@ -84,14 +83,26 @@
     "newTab": "abre en otra pestaña",
     "enlargeCertificate": "Ampliar certificado: {title}",
     "certificate": "Certificado: {title}",
-    "certificateAlt": "Certificado de {title}"
+    "certificateAlt": "Certificado de {title}",
+    "stackTitle": "Tecnologías que he usado",
+    "sentStatus": "Mensaje enviado.",
+    "successTitle": "¡Mensaje enviado!",
+    "successEmail": "Gracias por escribirme. Te responderé a tu correo lo antes posible.",
+    "successPhone": "Gracias por escribirme. Te responderé por WhatsApp lo antes posible."
   },
   "Controls": {
     "light": "Cambiar a modo claro",
     "dark": "Cambiar a modo oscuro",
     "theme": "Cambiar tema",
     "english": "Cambiar idioma a inglés",
-    "spanish": "Cambiar idioma a español"
+    "spanish": "Cambiar idioma a español",
+    "navPosition": "Mover barra de navegación",
+    "navTop": "Arriba (posición inicial)",
+    "navLeft": "Izquierda",
+    "navRight": "Derecha",
+    "navBottom": "Abajo",
+    "navHint": "Arrastra la barra a un borde o elige uno",
+    "navCurrent": "Actual"
   },
   "Metadata": {
     "homeTitle": "Luiggi Rosas - Portafolio",

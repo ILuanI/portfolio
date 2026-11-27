@@ -89,31 +89,11 @@
   height: 100%;
   object-fit: cover;
 }
-:where(.root) :global(.portrait-orbit),
-:where(.root):global(.portrait-orbit) {
-  position: absolute;
-  inset: -7%;
-  border: 1px solid color-mix(in srgb, var(--accent) 21.96%, transparent);
-  border-radius: 50%;
-  pointer-events: none;
-}
-:where(.root) :global(.orbit-one),
-:where(.root):global(.orbit-one) {
-  transform: rotate(-24deg) scaleY(0.83);
-  animation: orbit-breathe 12s ease-in-out infinite alternate;
-}
-:where(.root) :global(.orbit-two),
-:where(.root):global(.orbit-two) {
-  inset: -4% -10%;
-  transform: rotate(35deg) scaleY(0.83);
-  border-style: dashed;
-  border-color: color-mix(in srgb, var(--accent) 14.51%, transparent);
-}
 :where(.root) :global(.portrait-star),
 :where(.root):global(.portrait-star) {
   position: absolute;
-  top: -5%;
-  left: 23%;
+  bottom: 6%;
+  left: 2%;
   z-index: 2;
   color: var(--accent);
   font-size: 38px;
@@ -203,8 +183,3 @@
   }
 }
 
-@keyframes orbit-breathe {
-  to {
-    transform: rotate(-12deg) scaleY(0.88);
-  }
-}
